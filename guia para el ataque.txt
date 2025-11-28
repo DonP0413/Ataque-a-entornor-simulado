@@ -1,0 +1,104 @@
+FASE 1: Preparación del Entorno (1 min)
+
+Acción en pantalla:
+
+    Muestra VirtualBox con las 5 máquinas virtuales encendidas (pfSense, Workstation, PLC, ScadaBR, ChemPlant).
+
+    Abre MobaXterm.
+
+    Abre el navegador en tu PC real (o en la Workstation) con dos pestañas visibles:
+
+        Simulación 3D: http://192.168.95.10
+
+        HMI ScadaBR: http://192.168.90.5:8080/ScadaBR (Usuario/Pass: admin/admin).
+
+
+
+Acción en pantalla:
+
+    En MobaXterm, ve a la sesión de Workstation (192.168.95.5).
+
+    Ejecuta los pings para demostrar acceso:
+  
+
+    # Ping al PLC (Red Interna)
+    ping -c 3 192.168.95.2
+
+    # Ping al HMI (Red Externa - Cruzando Firewall)
+    ping -c 3 192.168.90.5
+
+
+FASE 3: Ataque Man-in-the-Middle (ARP Spoofing) (3 min)
+
+Acción en pantalla:
+
+    En la terminal de Workstation, habilita el enrutamiento de paquetes (IP Forwarding):
+     echo 1 | sudo tee /proc/sys/net/ipv4/ip_forward
+
+Ejecuta el ataque:
+
+
+    sudo python ataque.py
+
+    Muestra cómo el script detecta las MACs y empieza el Spoofing.
+
+
+FASE 4: Captura de Tráfico (Opcional pero recomendado) 
+
+Acción en pantalla:
+
+    Abre una nueva pestaña en la Workstation.
+
+    Ejecuta tcpdump para ver el tráfico Modbus pasar:
+    
+
+    sudo tcpdump -i enp0s3 port 502
+
+    Deja que corran unas líneas y ciérralo con Ctrl+C.
+
+
+FASE 5: Preparar el PLC (Resolución de Problemas) (2 min)
+
+Acción en pantalla: Este paso es vital para mostrar que sabes administrar el sistema.
+
+    Cámbiate a la sesión del PLC (192.168.95.2) en MobaXterm.
+
+    Muestra cómo reinicias el servidor OpenPLC para asegurar que esté limpio:
+  
+
+    # Matar procesos viejos
+   
+    sudo fuser -k 8080/tcp
+
+    # Iniciar el servidor con el binario correcto
+    cd /home/user/OpenPLC_v2
+    sudo /home/user/node-v9.11.2-linux-x86/bin/node server.js
+
+    Espera a ver el mensaje: Modbus Server listening on
+
+FASE 6: El Ataque Final - Inyección de Comandos (3 min)
+
+Acción en pantalla:
+
+    Vuelve a la Workstation.
+
+    Organiza tu pantalla para que se vean dos cosas a la vez:
+
+        La terminal de la Workstation.
+
+        La Simulación 3D en el navegador (Tanque y Válvulas).
+
+    Muestra el script de inyección (inyector.py) brevemente.
+
+    Ejecuta el ataque "Modo Turbo":
+   
+
+    python inyector.py
+
+
+Acción en pantalla:
+
+    Detén el ataque con Ctrl+C.
+
+    Muestra cómo el tanque intenta volver a la normalidad.
+

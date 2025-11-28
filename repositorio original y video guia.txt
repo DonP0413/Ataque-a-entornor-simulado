@@ -1,0 +1,8 @@
+Repositorio original para descargar y configurar las VMs:
+https://github.com/Fortiphyd/GRFICSv2.git
+
+
+Video del ataque:
+
+
+https://youtu.be/7z8oKDQkK7I

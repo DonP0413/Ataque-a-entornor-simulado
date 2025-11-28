@@ -1,0 +1,63 @@
+
+04KTLC7AS7KZ50L4
+
+COM4
+
+"endpointAddress": "a31b1k1nyi181s-ats.iot.us-east-2.amazonaws.com"
+
+
+1. Inicia el Primer Grupo (Red ICS y Firewall)
+
+Inicia estas cuatro (4) máquinas virtuales. Puedes iniciarlas una tras otra:
+
+    plc_2
+
+    ChemPlant (Simulation)
+
+    workstation
+
+    pfSense
+
+Espera a que arranquen por completo. Sabrás que están listas cuando veas una pantalla de inicio de sesión (login) en cada una de sus ventanas.
+
+2. Inicia el Segundo Grupo (Red HMI)
+
+Una vez que las 4 anteriores estén listas (con su pantalla de login):
+
+    Inicia la última VM: ScadaBR
+
+
+Simulation (Chemical Plant):
+
+    Usuario: simulation
+
+    Clave: Fortiphyd
+
+Workstation:
+
+    Usuario: workstation
+
+    Clave: password
+
+PLC (plc_2)
+
+    Usuario: user
+
+    Clave: password
+
+HMI (ScadaBR):
+
+    Usuario: scadabr
+
+    Clave: scadabr
+
+    (Consola web HMI): admin / admin
+
+Pfsense (Firewall):
+
+    Usuario: admin
+
+    Clave: pfsense
+
+
+
